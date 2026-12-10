@@ -1,0 +1,23 @@
+# بازوپرداز
+
+> بازوپرداز خدمات طراحی و توسعه اختصاصی ربات‌های پیام‌رسان، وبسایت و راهکارهای هوش مصنوعی ارائه می‌کند.
+
+## خدمات
+- [ساخت ربات تلگرام](https://bazopardaz.ir/services/telegram-bot/): طراحی ربات برای فروش، پشتیبانی و اتوماسیون.
+- [ساخت بازوی بله](https://bazopardaz.ir/services/bale-bot/): توسعه ربات اختصاصی در پیام‌رسان بله.
+- [ساخت ربات روبیکا](https://bazopardaz.ir/services/rubika-bot/): توسعه ربات برای خدمات و تعامل کاربران در روبیکا.
+- [طراحی وبسایت](https://bazopardaz.ir/services/web-development/): طراحی و توسعه وبسایت اختصاصی.
+- [اتصال هوش مصنوعی به سایت و ربات](https://bazopardaz.ir/services/ai-integration/): اتصال API مدل‌های هوش مصنوعی، دستیار پاسخ‌گو و خودکارسازی.
+- [مینی‌اپ](https://bazopardaz.ir/services/mini-app/): توسعه تجربه‌های تعاملی تحت وب.
+
+## صفحات مهم
+- [صفحه اصلی](https://bazopardaz.ir/)
+- [خدمات](https://bazopardaz.ir/services/)
+- [نمونه‌کارها](https://bazopardaz.ir/portfolio/)
+- [درباره بازوپرداز](https://bazopardaz.ir/about/)
+- [تماس](https://bazopardaz.ir/contact/)
+
+## اطلاعات
+- زبان اصلی وبسایت: فارسی
+- نمونه‌کارها و توضیحات خدمات در صفحات مرتبط منتشر شده‌اند.
+- برای قیمت و زمان اجرا باید نیازمندی‌های هر پروژه بررسی شود.
