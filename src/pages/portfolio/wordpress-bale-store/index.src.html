@@ -1,6 +1,6 @@
 {
- "title": "خرید کتونی از طریق بازوی بله | نمونه اتصال وردپرس به بله | بازوپرداز",
- "description": "نمونه تعاملی اتصال صفحه محصول وردپرس به بازوی بله؛ کاربر محصول را در سایت می‌بیند و خرید را در بله ادامه می‌دهد.",
+ "title": "اتصال فروشگاه وردپرس به ربات بله و روبیکا | بازوپرداز",
+ "description": "نمونه تعاملی اتصال فروشگاه وردپرس به ربات‌های بله و روبیکا؛ انتقال مستقیم در بله و دریافت کد محصول برای جست‌وجو در ربات روبیکا.",
  "robots": "index, follow",
  "path": "/portfolio/wordpress-bale-store/",
  "schema": [],
@@ -31,9 +31,9 @@
 <div class="wp-bale-page wp-store-page">
 <div class="container">
 <div class="demo-intro">
-<span class="demo-note"><i aria-hidden="true"></i> نمونه تعاملی اتصال فروشگاه وردپرسی به بله</span>
-<h1 class="demo-heading">هدایت مشتری از صفحه سایت، به پلتفرم بله</h1>
-<p class="demo-subtitle">محصول را در سایت بررسی کنید و با انتخاب «خرید در بله»، ادامه مسیر سفارش را در بازوی فروش ببینید. این صفحه صرفاً نمایش رابط اتصال است.</p>
+<span class="demo-note"><i aria-hidden="true"></i> نمونه تعاملی اتصال فروشگاه وردپرسی به بله و روبیکا</span>
+<h1 class="demo-heading">مشاهده محصول سایت در ربات‌های بله و روبیکا</h1>
+<p class="demo-subtitle">محصول را در سایت بررسی کنید؛ برای بله مستقیماً وارد بازوی فروش شوید و برای روبیکا کد محصول را دریافت کنید و در گفت‌وگوی ربات بفرستید. این صفحه دموی رابط کاربری است و اتصال واقعی به فروشگاه و اعتبارسنجی کد باید در بک‌اند سایت و ربات پیاده‌سازی شود.</p>
 </div>
 <div class="product-layout">
 <section class="product-gallery" aria-label="تصویر محصول">
@@ -54,11 +54,23 @@
 <button class="size-option" type="button" aria-pressed="false" data-size="43">۴۳</button>
 <button class="size-option" type="button" aria-pressed="false" data-size="44">۴۴</button>
 </div>
+<div class="buy-actions">
 <a class="buy-on-bale" id="buyOnBale" href="https://ble.ir/WordPressPartnerBot?start=product4_size42" target="_blank" rel="noopener noreferrer" aria-label="ادامه خرید کتونی سایز ۴۲ در بازوی بله">
 <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>
-خرید در بله
+ادامه خرید در بله
 </a>
-<p class="buy-caption">با لمس دکمه، بازوی <bdi dir="ltr">@WordPressPartnerBot</bdi> در بله باز می‌شود.</p>
+<div class="rubika-code-panel" aria-live="polite">
+<div class="rubika-code-heading">مشاهده همین محصول در روبیکا</div>
+<p>این کد را کپی کنید، وارد ربات روبیکا شوید و کد را در گفت‌وگو بفرستید.</p>
+<div class="rubika-code-row"><code id="rubikaProductCode" dir="ltr">P4-42</code><button type="button" class="rubika-copy-btn" id="copyRubikaCode">کپی کد</button></div>
+<a class="buy-on-rubika" id="buyOnRubika" href="https://rubika.ir/WordPressPartnerBot" target="_blank" rel="noopener noreferrer">
+<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message-circle"/></svg>
+ورود به ربات روبیکا
+</a>
+<p class="rubika-code-status" id="rubikaCodeStatus">کد نمایشی بر اساس محصول و سایز انتخاب‌شده ساخته می‌شود.</p>
+</div>
+</div>
+<p class="buy-caption">بله از پارامتر شروع پشتیبانی می‌کند؛ در روبیکا کد محصول را پس از ورود به ربات ارسال کنید.</p>
 </section>
 </div>
 </div>
