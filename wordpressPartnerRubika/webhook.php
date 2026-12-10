@@ -416,6 +416,34 @@ if (is_array($file) || str_contains(strtolower((string)($message['mime_type'] ??
     exit;
 }
 
+// Product code copied from the website, for example P4-40.
+// Keep this separate from /start and keypad handling so existing flows remain unchanged.
+if ($text !== '' && preg_match('/^P(\\d+)-(\\d+)$/i', $text, $codeMatch)) {
+    $pid = (int)$codeMatch[1];
+    $size = (string)$codeMatch[2];
+
+    rubikaDebug('11_product_code_detected', ['product_id' => $pid, 'size' => $size]);
+
+    if (!isset($products[$pid]) || !in_array($size, $products[$pid]['sizes'], true)) {
+        sendText($chatId, 'این کد محصول معتبر نیست یا سایز موردنظر در دسترس نیست. لطفاً کد را از صفحه محصول بررسی کنید.', menuKeyboard());
+        exit;
+    }
+
+    $data['users'][$userId] = [
+        'chat_id' => $chatId,
+        'product_id' => $pid,
+        'size' => $size,
+        'stage' => 'review',
+    ];
+    writeData($dataFile, $data);
+
+    sendText($chatId, summary($products[$pid], $size), [
+        row([button('✅ تأیید سفارش', 'confirm_order')]),
+        row([button('↩️ تغییر سایز', 'change_size'), button('لغو', 'restart')]),
+    ]);
+    exit;
+}
+
 if ($text !== '') {
     rubikaDebug('11_other_text_received', ['text' => substr($text, 0, 160)]);
     $state = $data['users'][$userId] ?? [];
