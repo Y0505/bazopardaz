@@ -125,3 +125,15 @@
 .wp-store-page .hint-note{margin-top:18px;padding:14px 18px;border:1px dashed var(--border-hover);border-radius:var(--radius-md);color:var(--text-muted);font-size:.9rem;line-height:1.9}
 .wp-store-page .container--narrow a:not(.btn){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.wp-store-page .section{padding:40px 0}}
+
+/* ---------- Rubika product-code handoff ---------- */
+.wp-store-page .rubika-code-panel{min-width:0;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-card)}
+.wp-store-page .rubika-code-heading{font-weight:800;color:var(--text-primary);margin-bottom:5px}
+.wp-store-page .rubika-code-panel>p{margin:0 0 12px;color:var(--text-secondary);font-size:.82rem;line-height:1.9}
+.wp-store-page .rubika-code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px dashed var(--border-hover);border-radius:11px;background:var(--bg)}
+.wp-store-page .rubika-code-row code{font-size:1.15rem;font-weight:800;letter-spacing:.08em;color:var(--text-primary);user-select:all}
+.wp-store-page .rubika-copy-btn{min-height:40px;padding:7px 13px;border:1px solid var(--border-hover);border-radius:9px;background:var(--accent-dim);color:var(--text-primary);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.wp-store-page .rubika-copy-btn:hover{border-color:var(--accent)}
+.wp-store-page .buy-on-rubika{margin-top:11px;min-height:48px}
+.wp-store-page .rubika-code-status{margin:9px 0 0!important;font-size:.75rem!important;color:var(--text-muted)!important}
+@media(min-width:1100px){.wp-store-page .buy-actions{grid-template-columns:1fr 1fr;align-items:start}}
