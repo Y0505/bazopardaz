@@ -6,9 +6,9 @@ on:
       - main
     paths:
       - "src/**"
-      - "css/style.css"
-      - "css/pages/**"
-      - "js/site.js"
+      - "css/**"
+      - "js/**"
+      - "blog-data/**"
       - ".github/workflows/build-site.yml"
   workflow_dispatch:
 
