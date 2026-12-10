@@ -9,13 +9,12 @@
   var toTop = document.getElementById('backToTop');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Theme: light / dark ----------
-     The <head> script already chose the theme (saved choice, otherwise the system setting). This wires the button,
-     keeps theme-color in sync and follows the system while the visitor has not chosen. */
+  /* ---------- Theme: light by default, dark by explicit visitor choice ----------
+     The head script applies the saved preference or the light default before first paint. */
   var themeBtn = document.getElementById('themeToggle');
   var THEME_KEY = 'bp-theme';
   var THEME_COLOR = { dark: '#0b0b14', light: '#f7f6fe' };
-  function currentTheme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function currentTheme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function setTheme(t, persist) {
     root.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -35,16 +34,6 @@
       setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
       window.setTimeout(function () { root.classList.remove('theme-anim'); }, 400);
     });
-  }
-  var systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
-  function onSystemChange(e) {
-    var saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch (err) { /* ignore */ }
-    if (saved !== 'light' && saved !== 'dark') setTheme(e.matches ? 'light' : 'dark', false);
-  }
-  if (systemLight) {
-    if (systemLight.addEventListener) systemLight.addEventListener('change', onSystemChange);
-    else if (systemLight.addListener) systemLight.addListener(onSystemChange);
   }
   window.addEventListener('storage', function (e) {      // another tab changed the theme
     if (e.key === THEME_KEY && (e.newValue === 'light' || e.newValue === 'dark')) setTheme(e.newValue, false);
