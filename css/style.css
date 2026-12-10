@@ -1,6 +1,6 @@
 /* =============================================================
    Bazopardaz — design system  (v4)
-   Dark theme · RTL · mobile-first corrections
+   Light-first theme · RTL · mobile-first corrections
    Sections: tokens · base · layout · header/nav · buttons · cards ·
              components · forms · footer · utilities · responsive
    ============================================================= */
@@ -20,10 +20,8 @@
 }
 
 /* ---------- Colour themes ----------
-   Dark is the default. Light applies when <html data-theme="light"> (set in <head> before first paint from the
-   visitor's choice or the system setting); without JavaScript the system setting is followed through the media query.
+   Light is the default. Dark applies only when the visitor explicitly selects it.
    .scope-dark keeps a section dark on purpose (e.g. the night-sky chess demo) whatever the page theme is. */
-:root,
 :root[data-theme="dark"],
 .scope-dark {
   color-scheme: dark;
@@ -66,6 +64,7 @@
   --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
+:root,
 :root[data-theme="light"] {
   color-scheme: light;
   --bg-primary: #f7f6fe;
