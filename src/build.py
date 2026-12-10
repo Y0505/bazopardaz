@@ -188,13 +188,29 @@ def build():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(doc, encoding="utf-8", newline="\n")
         if not noindex and meta.get("sitemap", True):
-            urls.append((url, meta.get("lastmod", SITE["lastmod"])))
+            urls.append((url, meta.get("lastmod")))
+    # Include the published blog index and article URLs in the sitemap.
+    blog_data = OUT / "blog-data"
+    if blog_data.is_dir():
+        if (OUT / "blog" / "index.html").is_file():
+            urls.append((BASE + "/blog/", None))
+        for post_file in sorted(blog_data.glob("*.post.php")):
+            raw_post = post_file.read_text(encoding="utf-8")
+            try:
+                post_meta = json.loads(raw_post.split("?>", 1)[1].split("<!--/meta-->", 1)[0])
+            except (IndexError, json.JSONDecodeError):
+                continue
+            if post_meta.get("status") != "published" or not post_meta.get("slug"):
+                continue
+            post_date = post_meta.get("updated") or post_meta.get("published")
+            urls.append((BASE + "/blog/" + post_meta["slug"] + "/", post_date))
     # sitemap: honest lastmod only (Google ignores priority / changefreq)
     order = {"/": 0}
     urls.sort(key=lambda u: (order.get(u[0][len(BASE):], 1), u[0]))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
-        sm.append(f"  <url><loc>{u}</loc><lastmod>{lm}</lastmod></url>")
+        lastmod = f"<lastmod>{esc(lm)}</lastmod>" if lm else ""
+        sm.append(f"  <url><loc>{u}</loc>{lastmod}</url>")
     sm.append("</urlset>\n")
     (OUT / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8", newline="\n")
     print(f"built {len(pages)} pages, {len(urls)} in sitemap")
